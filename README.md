@@ -6,6 +6,16 @@ Test what an assistant does when the facts change.
 
 This is an offline-first beta with an HTML app and Android wrapper. It has no analytics service, paid API dependency or bundled remote model. Use fictional data for your first run.
 
+[![MIT](https://img.shields.io/badge/licence-MIT-b3fa75)](https://github.com/kyzelkreates/4P3X-IntentBench/blob/main/LICENSE) [![Community beta](https://img.shields.io/badge/beta-v0.7.0-b87bfa)](https://github.com/kyzelkreates/4P3X-IntentBench/releases/tag/v0.7.0)
+
+**[Try the five-minute test](https://github.com/kyzelkreates/4P3X-IntentBench/issues/1)**
+
+Run tests on all 12 families with the reference build. Repeat with Fault · hold everything. The reference run matched 12,000 cases. The faulty control matched zero. These are synthetic checks.
+
+Related projects — [4P3X Bridge™](https://github.com/kyzelkreates/4P3X-Bridge) · [4P3X IntentCore™](https://github.com/kyzelkreates/4P3X-IntentCore)
+
+[Take the three-project challenge](CHALLENGE.md)
+
 ## Community boundary
 
 This edition uses invented examples. Its worksheet records observations only. No result grants real permission. See [how the simulator and tests work](COMMUNITY.md).
