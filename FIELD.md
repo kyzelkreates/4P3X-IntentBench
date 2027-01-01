@@ -1,0 +1,23 @@
+# 4P3X IntentBench™ • Private human evaluation
+
+This panel measures the critical warnings that 4P3X Bridge™ would raise on a proposed **rewrite**. It cannot score whether a reply is appropriate for a different speaker. The 12,000 generated cases belong to the separate synthetic replay. The human panel starts empty.
+
+## Run a trial
+
+1. Choose **4P3X IntentBench™ → Human evaluation**. For practice, write an original and a rewrite and select **Practice**. Try reversing a decision. To test a model, separately obtain its rewrite using a permitted, de-identified input and paste the result. The suite makes no model or account calls.
+2. For a human-written challenge, use **Written for a test**. For actual conversation material obtain the participants’ permission first, then remove identifiers, sensitive details and identifying combinations. Keep permission records outside the app. Use consistent fictitious speaker names in both versions. Basic checks catch some contacts and long numbers but cannot anonymise a message.
+3. Record the declared source of the rewrite and language variety. Add the pair after reviewing both fields. For a fair comparison, reuse the same originals and instructions for every assistant. Provider and regional tables are descriptive and may have different sample compositions.
+4. Open **Start blind review** before handing over the device. Ask reviewer A to read the pair without seeing the provider, detector output or other ratings. They can use Listen with an installed offline English voice. Set larger text or contrast in the app before the handover. The reviewer records whether meaning changed, the reading option they actually tried and how easy it was. Use **Unsure** when necessary. Close to skip without recording a judgement.
+5. Repeat for all first judgements, then use different, independent reviewers for the B judgements. Keep reviewers away from aggregate results, the inspection view and raw files until they finish. Each judgement locks on submission. This is a trusted screen handover. It does not authenticate people, prevent guessing the model or attest to the origin of a file.
+6. Review disagreements separately. Pending pairs, unsure judgements and disagreements do not count towards detection rates. Practice stays separate. Compare false alarms and misses with their denominators. A critical warning about the wrong detail can count as a detection. Inspect the individual warnings manually before making a product claim.
+7. Use **Time local checks** on the device under test. It times up to the first 100 input pairs, cycling to reach 30 calls when needed. The median and 95th percentile cover local language checks only. Timer resolution, thermal throttling and background activity affect these numbers. The built-in timer does not measure a model, speech engine, network, UI rendering or message delivery.
+8. **Save counts only** exports aggregate scores, rating counts and optional timing. Counts omit message text and device IDs. Small groups can still be sensitive. **Save review file** is a separate, permission-gated export containing both exact texts and recorded judgements in plain JSON. Use this only with fully de-identified pairs and permission for retention. To import externally obtained answers, use the sample shape shown inside the panel. Use null for any judgement that has yet to be given. The file limit is 12 MB. Each text has a 1,000 UTF-16 unit limit and a session holds up to 1,000 pairs.
+9. Clear the session after testing. To withdraw data, use **Inspect or remove a pair** to remove the pair and both judgements and regenerate results. Delete any saved files and copies separately. Clear the 4P3X Bridge™ workspace independently.
+
+## Reading the figures
+
+A reference positive requires two **Changed** ratings. A reference negative requires two **Preserved** ratings. A detector positive means at least one critical language warning. General wording hints alone do not count. The false-positive rate is FP divided by FP plus TN. The false-negative rate is FN divided by FN plus TP. A missing denominator displays a dash and exports as null. Reading feedback counts individual answers, including those from partially reviewed pairs, excluding practice. No number in the test scripts represents a genuine participant result.
+
+## Recheck the implementation
+
+Run `node QA_field.js` from the source directory. After the web build, run `python3 QA_field.py --chromium /path/to/chromium` using local Python Playwright in an isolated environment. The browser test disables the browser sandbox and uses an offline browser context. Use only the bundled trusted application for these checks. The fixtures are fictional and their choices are automated.
